@@ -1,0 +1,199 @@
+### Variables
+@baseUrl = http://localhost:5000
+@accessToken = your-access-token-here
+@refreshToken = your-refresh-token-here
+
+### Health Check
+GET {{baseUrl}}/health
+
+### ============================================
+### AUTH ENDPOINTS
+### ============================================
+
+### Register User
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "phone": "081234567890"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Login Admin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@ecommerce.com",
+  "password": "admin123"
+}
+
+### Get Current User
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Refresh Token
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Logout
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### ============================================
+### PRODUCTS ENDPOINTS
+### ============================================
+
+### Get All Products
+GET {{baseUrl}}/api/products
+
+### Get Products with Filter
+GET {{baseUrl}}/api/products?search=headphone&sortBy=price-asc&page=1&limit=10
+
+### Get Product by ID
+GET {{baseUrl}}/api/products/{{productId}}
+
+### Get Categories
+GET {{baseUrl}}/api/categories
+
+### Get Products by Category
+GET {{baseUrl}}/api/products/category/electronics
+
+### ============================================
+### CART ENDPOINTS
+### ============================================
+
+### Get Cart
+GET {{baseUrl}}/api/cart
+Authorization: Bearer {{accessToken}}
+
+### Add to Cart
+POST {{baseUrl}}/api/cart/items
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "productId": "uuid-here",
+  "quantity": 1
+}
+
+### Update Cart Item
+PUT {{baseUrl}}/api/cart/items/{{cartItemId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "quantity": 2
+}
+
+### Remove Cart Item
+DELETE {{baseUrl}}/api/cart/items/{{cartItemId}}
+Authorization: Bearer {{accessToken}}
+
+### Clear Cart
+DELETE {{baseUrl}}/api/cart
+Authorization: Bearer {{accessToken}}
+
+### ============================================
+### ORDERS ENDPOINTS (Coming Soon)
+### ============================================
+
+### Create Order
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "addressId": "uuid-here",
+  "shippingMethod": "JNE REG",
+  "shippingCost": 15000,
+  "notes": "Kirim sore"
+}
+
+### Get My Orders
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{accessToken}}
+
+### Get Order Detail
+GET {{baseUrl}}/api/orders/{{orderId}}
+Authorization: Bearer {{accessToken}}
+
+### Cancel Order
+PUT {{baseUrl}}/api/orders/{{orderId}}/cancel
+Authorization: Bearer {{accessToken}}
+
+### ============================================
+### PAYMENTS ENDPOINTS
+### ============================================
+
+### Create Payment
+POST {{baseUrl}}/api/payments/create
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "orderId": "uuid-here"
+}
+
+### Check Payment Status
+GET {{baseUrl}}/api/payments/status/{{orderId}}
+Authorization: Bearer {{accessToken}}
+
+### ============================================
+### ADMIN ENDPOINTS (Require Admin Role)
+### ============================================
+
+### Get Dashboard Stats
+GET {{baseUrl}}/api/admin/dashboard
+Authorization: Bearer {{accessToken}}
+
+### Get All Orders (Admin)
+GET {{baseUrl}}/api/admin/orders
+Authorization: Bearer {{accessToken}}
+
+### Get Orders by Status
+GET {{baseUrl}}/api/admin/orders?status=paid
+Authorization: Bearer {{accessToken}}
+
+### Update Order Status
+PUT {{baseUrl}}/api/admin/orders/{{orderId}}/status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "status": "processing",
+  "trackingNumber": "JNE123456789"
+}
+
+### Get All Products (Admin)
+GET {{baseUrl}}/api/admin/products
+Authorization: Bearer {{accessToken}}
+
+### Delete Product
+DELETE {{baseUrl}}/api/admin/products/{{productId}}
+Authorization: Bearer {{accessToken}}
+
+### Get All Users
+GET {{baseUrl}}/api/admin/users
+Authorization: Bearer {{accessToken}}

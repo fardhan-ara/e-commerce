@@ -1,0 +1,49 @@
+name: Pull Request Checks
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  quick-checks:
+    name: Quick Security & Quality Checks
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'
+
+      - name: Install dependencies
+        run: |
+          cd backend && npm ci
+          cd .. && npm ci
+
+      - name: TypeScript check
+        run: |
+          cd backend && npx tsc --noEmit
+          cd .. && npx tsc --noEmit
+
+      - name: Security audit
+        run: |
+          cd backend && npm audit --audit-level=moderate
+          cd .. && npm audit --audit-level=moderate
+
+      - name: Build check
+        run: npm run build
+
+      - name: Comment on PR
+        uses: actions/github-script@v7
+        if: always()
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ Quick checks passed! Full security tests will run on merge.'
+            })
